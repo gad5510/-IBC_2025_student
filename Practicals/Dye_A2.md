@@ -13,7 +13,7 @@ dice_prob <- function(n){
  di <- sample(1:6, size = n, replace = TRUE)
  die <- sample(1:6, size = n, replace = TRUE)
 
-# printing if the two dice are above, below, or equal to 7
+#printing if the two dice are above, below, or equal to 7
  add <- (die + di)
 
 #counting 
@@ -24,7 +24,7 @@ dice_prob <- function(n){
 #percentage
  prop.table(table(results))}
 
-# getting close values
+#getting close values
 p <- dice_prob(1000000)
 
 p_b <- p["below"]
