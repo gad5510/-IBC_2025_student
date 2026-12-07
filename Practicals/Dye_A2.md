@@ -1,9 +1,9 @@
 # Grant Dye
 ## 1. dice simulation
+```
 #making results replicable 
 set.seed(123)
 
-```
 #number of rolls 
 n <- 1000
 #function 
