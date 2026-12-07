@@ -1,9 +1,9 @@
 # Grant Dye
 ## 1. dice simulation
-```#making results replicable 
+#making results replicable 
 set.seed(123)
 
-
+```
 #number of rolls 
 n <- 1000
 #function 
@@ -62,7 +62,9 @@ grade$final_grade <- final_grade
 })
 #save table and new column
 write.csv(grade, "IntroBiolcomp-2026/Assignment2/2214_Grades_final.csv", row.names = FALSE)
+```
 ### loop
+```
 #opening table
 grade <- read.csv("IntroBiolcomp-2026/Assignment2/2214_Grades_sim.csv")
  
@@ -101,8 +103,8 @@ for (i in 1:nrow(grade)) {
 }
 })
 #viewing if everything calculated 
-head(grade)```
-
+head(grade)
+```
 
 ### c 
 #vector = user  system elapsed 
@@ -114,8 +116,8 @@ head(grade)```
 #vector was undoubtedly faster 
 
 ### d
-
-```grade <- read.csv("IntroBiolcomp-2026/Assignment2/2214_Grades_sim.csv")
+```
+grade <- read.csv("IntroBiolcomp-2026/Assignment2/2214_Grades_sim.csv")
  
 #system time 
 system.time(for (r in 1:1000) {
@@ -190,10 +192,11 @@ for (i in 1:nrow(grade)) {
 }
 #viewing 
 head(grade)```
-
+```
 ## 3  Parallelize that!
 
-```#logging in to cluster 
+```
+#logging in to cluster 
 $ ssh gad5510@tinkercliffs.arc.vt.edu
 #going to file
 $ cd /scratch/marquezlab/BIOL2214
@@ -211,6 +214,6 @@ $ for sample in `tail -n +2 ../SampleList.txt`; do
 $ sbatch --cpus-per-task=2 --mem=8G --time=04:00:00 --account=biol2214 --partition=normal_q --export=ALL,sample=$sample --job-name=$sample --output=$sample.log ../download_clean_qc.sh
 done
 
-$ exit```
-
+$ exit
+```
 
