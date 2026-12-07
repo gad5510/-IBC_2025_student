@@ -191,7 +191,26 @@ for (i in 1:nrow(grade)) {
 #viewing 
 head(grade)
 
+## 3  Parallelize that!
 
+#logging in to cluster 
+$ ssh gad5510@tinkercliffs.arc.vt.edu
+#going to file
+$ cd /scratch/marquezlab/BIOL2214
+#making file
+$ mkdir GrantDyeA2
+#directing to file
+$ cd GrantDyeA2
 
+#Testing, submitting one job  
+$ sample=$(head -n 1 ../SampleList.txt)
+sbatch --cpus-per-task=2 --mem=8G --time=04:00:00 --account=biol2214 --partition=normal_q --export=ALL,sample=$sample --job-name=$sample --output=$sample.log ../download_clean_qc.sh
+
+#creating loop for remaining 57 accessions 
+$ for sample in `tail -n +2 ../SampleList.txt`; do
+$ sbatch --cpus-per-task=2 --mem=8G --time=04:00:00 --account=biol2214 --partition=normal_q --export=ALL,sample=$sample --job-name=$sample --output=$sample.log ../download_clean_qc.sh
+done
+
+$ exit
 
 
