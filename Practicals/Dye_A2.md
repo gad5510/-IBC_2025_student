@@ -191,7 +191,7 @@ for (i in 1:nrow(grade)) {
   
 }
 #viewing 
-head(grade)```
+head(grade)
 ```
 ## 3  Parallelize that!
 
