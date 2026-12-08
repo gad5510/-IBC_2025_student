@@ -1,1 +1,90 @@
+```
+#installing metadata extractor
+install.packages("exifr")
+install.packages("tidygeocoder")
+
+#applying it
+library(exifr)
+library(tidygeocoder)
+
+#naming photos (using test folder to save time (file within the main file))
+trip <- "project_folder/test"
+
+#finding only Iphone photos (HEIC)
+file <- list.files(
+  trip,
+  pattern = "\\.heic$",
+  ignore.case = TRUE,
+  full.names = TRUE,
+  recursive = FALSE
+)
+
+#read meta data
+p_data <- read_exif(
+  file,
+  tags = c("SourceFile", "FileName", "DateTimeOriginal",
+           "GPSLatitude", "GPSLongitude", "GPSAltitude")
+)
+#view (not nessisary for rest of code but used for coding )
+head(p_data)
+
+#creating a vector for gps, (!is.na = photos with cords)
+gps <- p_data[!is.na(p_data$GPSLatitude) & !is.na(p_data$GPSLongitude),]
+
+#rounding to avoid errors
+gps$latround <- round(gps$GPSLatitude, 2)
+gps$longround <- round(gps$GPSLongitude, 2)
+
+#look up each location once 
+uni <- unique(gps[, c("latround", "longround")])
+
+#assosiating each location and giving it a country 
+places <- reverse_geocode(
+  uni,
+  lat = latround,
+  long = longround,
+  method = "osm",
+  full_results= TRUE,
+  custom_query = list(zoom = 3)
+)
+
+#merging photo with country ID
+p_p <- merge(
+  gps,
+  places[, c("latround", "longround", "country", "country_code")],
+  by = c("latround", "longround"),
+  all.x = TRUE
+)
+
+#converting date to usable data
+p_p$taken <- as.POSIXlt(p_p$DateTimeOriginal, format = "%Y:%m:%d")
+p_p$year_month <- format(p_p$taken, "%Y-%m-%d")
+
+#sorting folders
+#where new folders will be created
+des <- "project_folder/sorted"
+
+#skips photos that have missing info
+p_sort <- p_p[!is.na(p_p$country_code) & !is.na(p_p$DateTimeOriginal), ]
+
+#removing unnecessary characters for future use
+p_sort$folder <- gsub("[^A-Za-z0-9 _-]", "", p_sort$country_code)
+
+#sorting mechanism that creates file paths (d_p - date and place)
+d_p <- file.path(des, p_sort$folder, p_sort$year_month)
+
+#creating folders 
+for (i in unique(d_p)) {
+  dir.create(i, recursive = TRUE, showWarnings = FALSE)
+}
+#moving photos
+p_move <- file.rename(
+  from = p_sort$SourceFile,
+  to = file.path(d_p, p_sort$FileName)
+)
+
+# errors 
+sum(!p_move)
+p_sort$SourceFile[!p_move]
+```
 
