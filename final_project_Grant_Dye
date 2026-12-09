@@ -1,8 +1,8 @@
 #Grant Dye
-#Done in R Studio 
+#Done in RStudio 
 
 ```
-#installing meta data extractor
+#installing metadata extractor
 install.packages("exifr")
 install.packages("tidygeocoder")
 
@@ -13,7 +13,7 @@ library(tidygeocoder)
 #naming photos (using test folder to save time (file within the main file))
 trip <- "project_folder"
 
-#finding only Iphone photos (HEIC)
+#finding only iPhone photos (HEIC)
 file <- list.files(
   trip,
   pattern = "\\.heic$",
@@ -22,13 +22,13 @@ file <- list.files(
   recursive = FALSE
 )
 
-#read meta data
+#read metadata
 p_data <- read_exif(
   file,
   tags = c("SourceFile", "FileName", "DateTimeOriginal",
            "GPSLatitude", "GPSLongitude", "GPSAltitude")
 )
-#view (not nessisary for rest of code but used for coding )
+#view (not necessary for rest of code but used for coding )
 head(p_data)
 
 #creating a vector for gps, (!is.na = photos with cords)
@@ -119,7 +119,7 @@ legend(
   "top",
   legend = rownames(t_date_country),
   fill = colr,
-  title = "country",
+  title = "Country",
   cex = 0.7
 )
 
@@ -129,10 +129,5 @@ p_move <- file.rename(
   to = p_sort$SourceFile,
   from = file.path(d_p, p_sort$FileName)
 )
-```
-
-# errors 
-sum(!p_move)
-p_sort$SourceFile[!p_move]
 ```
 
