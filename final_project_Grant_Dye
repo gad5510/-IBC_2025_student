@@ -2,7 +2,7 @@
 #Done in R Studio 
 
 ```
-#installing metadata extractor
+#installing meta data extractor
 install.packages("exifr")
 install.packages("tidygeocoder")
 
@@ -11,7 +11,7 @@ library(exifr)
 library(tidygeocoder)
 
 #naming photos (using test folder to save time (file within the main file))
-trip <- "project_folder/test"
+trip <- "project_folder"
 
 #finding only Iphone photos (HEIC)
 file <- list.files(
@@ -85,6 +85,51 @@ p_move <- file.rename(
   from = p_sort$SourceFile,
   to = file.path(d_p, p_sort$FileName)
 )
+
+#errors 
+sum(!p_move)
+p_sort$SourceFile[!p_move]
+
+
+#graph making
+
+#_ counting photos 
+t_country <- table(p_sort$country)
+t_country <- sort(t_country, decreasing = TRUE)
+t_date_country <- table(p_sort$country, p_sort$year_month)
+t_date_country <- t_date_country[names(t_country), ]
+
+#genorate distinct colors for country 
+colr <- hcl.colors(nrow(t_date_country), palette = "Dark 3")
+
+#barplot making 
+barplot(
+  t_date_country,
+  main= "Photos sorted by date and place",
+  xlab= "Date",
+  ylab= "Number of photos",
+  ylim = c(0,250),
+  las = 2,
+  col= colr,
+  cex.axis = .7,
+  cex.names = .7
+  )
+#making the legend 
+legend(
+  "top",
+  legend = rownames(t_date_country),
+  fill = colr,
+  title = "country",
+  cex = 0.7
+)
+
+#only use during testing 
+#undo filemove
+p_move <- file.rename(
+  to = p_sort$SourceFile,
+  from = file.path(d_p, p_sort$FileName)
+)
+```
 
 # errors 
 sum(!p_move)
