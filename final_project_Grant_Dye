@@ -10,7 +10,7 @@ install.packages("tidygeocoder")
 library(exifr)
 library(tidygeocoder)
 
-#naming photos (using test folder to save time (file within the main file))
+#naming photos, all photos are stored in a folder named "project_folder"
 trip <- "project_folder"
 
 #finding only iPhone photos (HEIC)
